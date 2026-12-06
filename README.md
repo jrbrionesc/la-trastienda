@@ -34,3 +34,6 @@ Todo está montado en un laboratorio virtualizado con Proxmox.
 🚧 En desarrollo.
 
 > Este repositorio no contiene contraseñas ni claves. Las configuraciones se publican sin datos sensibles.
+
+## Licencia
+Este proyecto se publica bajo la licencia **MIT**. Puedes usarlo, copiarlo y modificarlo, siempre que mantengas el aviso de autoría. Más detalles en el fichero `LICENSE`.
