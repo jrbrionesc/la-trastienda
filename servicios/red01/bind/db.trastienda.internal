@@ -1,0 +1,15 @@
+$TTL 3600
+@   IN  SOA red01.trastienda.internal. admin.trastienda.internal. (
+        2026120801 ; serie (fecha + numero de cambio)
+        3600       ; refresco
+        900        ; reintento
+        604800     ; caducidad
+        3600 )     ; TTL negativo
+@       IN  NS  red01.trastienda.internal.
+
+fw01    IN  A   192.168.99.1
+red01   IN  A   192.168.10.10
+bd01    IN  A   192.168.10.20
+fs01    IN  A   192.168.10.30
+mon01   IN  A   192.168.10.40
+web01   IN  A   192.168.50.10

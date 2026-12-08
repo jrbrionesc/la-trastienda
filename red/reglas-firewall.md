@@ -2,16 +2,27 @@
 
 Política por defecto: **todo bloqueado** salvo lo que se permite expresamente. Las reglas se evalúan de arriba abajo y gana la primera que coincide.
 
-Alias usado: **REDES_PRIVADAS** = `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.
+Alias usados:
+- **REDES_PRIVADAS** = `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`.
+- **RED01** = `192.168.10.10` (servidor DNS y DHCP).
 
 ## MOSTRADOR (20) y WIFI_EMPLEADOS (25)
 | # | Acción | Protocolo | Origen | Destino | Puerto | Log | Descripción |
 |---|---|---|---|---|---|---|---|
-| 1 | Permitir | TCP/UDP | red de la VLAN | dirección de la VLAN | 53 | No | DNS al firewall |
+| 1 | Permitir | TCP/UDP | red de la VLAN | RED01 | 53 | No | DNS a red01 |
 | 2 | Bloquear | any | red de la VLAN | REDES_PRIVADAS | any | **Sí** | Bloquear redes internas |
 | 3 | Permitir | any | red de la VLAN | any | any | No | Salida a Internet |
 
 Cuando estén los servidores se añadirá encima de la regla 2 el acceso a fs01 (SMB 445).
+
+## SERVIDORES (10)
+| # | Acción | Protocolo | Origen | Destino | Puerto | Log | Descripción |
+|---|---|---|---|---|---|---|---|
+| 1 | Permitir | TCP/UDP | SERVIDORES net | dirección SERVIDORES | 53 | No | DNS al firewall |
+| 2 | Bloquear | any | SERVIDORES net | REDES_PRIVADAS | any | **Sí** | Bloquear redes internas |
+| 3 | Permitir | any | SERVIDORES net | any | any | No | Salida a Internet |
+
+La regla 2 solo afecta a lo que los servidores **inician**; las respuestas a otras VLANs (por ejemplo, el DNS) pasan porque el cortafuegos guarda el estado de la conexión.
 
 ## TALLER (30) y WIFI_CLIENTES (40)
 | # | Acción | Protocolo | Origen | Destino | Puerto | Log | Descripción |

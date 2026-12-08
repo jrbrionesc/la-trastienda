@@ -14,6 +14,11 @@ Pruebas hechas con el contenedor de pruebas **cli01**, cambiando su VLAN, y con 
 
 **Control del SMTP:** desde la VLAN 25 el puerto 25 de un servidor de correo se abre, y desde la VLAN 40 no. Esto demuestra que el bloqueo es de la regla y no del operador.
 
+## DNS interno (red01)
+| Origen | Nombre interno (bd01.trastienda.internal) | Internet por red01 | Ping a red01 |
+|---|---|---|---|
+| MOSTRADOR (20) | ✅ 192.168.10.20 | ✅ | ❌ (solo se permite el 53) |
+
 ## Pendiente de probar
 - SERVIDORES (10), DMZ (50) y GESTION (99), cuando estén los servidores.
 - VPN → SERVIDORES / TALLER / DMZ.
