@@ -1,0 +1,4 @@
+zone "trastienda.internal" {
+    type primary;
+    file "/etc/bind/db.trastienda.internal";
+};
